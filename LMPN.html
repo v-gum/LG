@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三门峡灵马科技 - 戴卡轮毂合作伙伴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, #1a3a5f 0%, #2c5a8a 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-left: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #4da8da;
+        }
+        
+        /* 横幅样式 */
+        .banner {
+            background: url('c:\Users\mgl03\Documents\WeChat Files\mgl15238424657\FileStorage\Temp\b9ba4eb03b3c34be27cdc6dcbf6d282.jpg') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .banner::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .banner-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .banner p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #e63946;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #c1121f;
+        }
+        
+        /* 主要内容区样式 */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #e63946;
+            margin: 10px auto;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* 产品展示样式 */
+        .products {
+            background-color: #fff;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: #1a3a5f;
+        }
+        
+        /* 跑车展示样式 */
+        .supercars {
+            background: linear-gradient(135deg, #1a3a5f 0%, #2c5a8a 100%);
+            color: white;
+        }
+        
+        .supercars .section-title::after {
+            background: #4da8da;
+        }
+        
+        .car-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .car-item {
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            height: 250px;
+        }
+        
+        .car-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .car-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+        
+        .car-item:hover .car-overlay {
+            transform: translateY(0);
+        }
+        
+        /* 联系样式 */
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 15px;
+            color: #1a3a5f;
+        }
+        
+        .contact-card p {
+            margin-bottom: 10px;
+        }
+        
+        .email {
+            color: #e63946;
+            font-weight: bold;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background: #1a3a5f;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: #e63946;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #b3b3b3;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #2c5a8a;
+            color: #b3b3b3;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .banner {
+                height: 400px;
+            }
+            
+            .banner h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>三门峡灵马科技</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#about">关于我们</a></li>
+                        <li><a href="#products">戴卡轮毂</a></li>
+                        <li><a href="#supercars">轮毂展示</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 横幅 -->
+    <section class="banner">
+        <div class="container">
+            <div class="banner-content">
+                <h2>专业轮毂解决方案供应商</h2>
+                <p>三门峡灵马科技与戴卡轮毂强强合作，为您提供高品质的铝合金汽车轮毂产品</p>
+                <a href="#contact" class="btn">联系我们</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">关于三门峡灵马科技</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>三门峡灵马科技有限公司是一家专注于汽车零部件领域的高新技术企业，与三门峡戴卡轮毂制造有限公司建立了长期战略合作伙伴关系。</p>
+                    <p>作为戴卡轮毂的授权合作伙伴，我们致力于为客户提供最优质的铝合金轮毂产品和完善的技术支持服务。</p>
+                    <p>我们的团队由行业资深专家组成，拥有丰富的产品知识和市场经验，能够为客户提供专业的轮毂选型建议和定制化解决方案。</p>
+                </div>
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- 戴卡轮毂产品 -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">戴卡轮毂产品</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="" alt="戴卡轮毂产品1">
+                    </div>
+                    <div class="product-info">
+                        <h3>轻量化轮毂</h3>
+                        <p>采用先进工艺制造的轻量化铝合金轮毂，有效降低车辆簧下质量，提升操控性能。</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="" alt="戴卡轮毂产品2">
+                    </div>
+                    <div class="product-info">
+                        <h3>定制锻造轮毂</h3>
+                        <p>支持全定制锻造轮毂，可根据客户需求定制颜色、孔距、ET值等参数。</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1592848361329-7db1833b6c14?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="戴卡轮毂产品3">
+                    </div>
+                    <div class="product-info">
+                        <h3>多规格轮毂</h3>
+                        <p>产品覆盖12"-26"涂装、抛光、电镀等不同规格、不同表面处理方式的汽车轮毂:cite[2]。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 跑车展示 -->
+    <section id="supercars" class="supercars">
+        <div class="container">
+            <h2 class="section-title">轮毂特写</h2>
+            <div class="car-gallery">
+                <div class="car-item">
+                    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="超级跑车1">
+                    <div class="car-overlay">
+                        <h3>高性能跑车</h3>
+                        <p>搭载戴卡定制轮毂的高性能跑车</p>
+                    </div>
+                </div>
+                <div class="car-item">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="轮毂特写1">
+                    <div class="car-overlay">
+                        <h3>轮毂特写</h3>
+                        <p>戴卡轮毂精细工艺展示</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">联系我们</h2>
+            <div class="contact-methods">
+                <div class="contact-card">
+                    <h3>邮箱联系</h3>
+                    <p>Mr Geen: <span class="email">geen@smxlmkj.cn</span></p>
+                    <p>Mr Bob: <span class="email">bob@smxlmkj.cn</span></p>
+                    <p>Mr Hare: <span class="email">hare@smxlmkj.cn</span></p>
+                </div>
+                <div class="contact-card">
+                    <h3>快递服务</h3>
+                    <p>我们使用国际知名快递服务</p>
+                    <p>DHL · Fedex</p>
+                </div>
+                <div class="contact-card">
+                    <h3>产品优势</h3>
+                    <p>戴卡轮毂是全球最大的铝轮毂生产商，产品质量毋庸置疑。</p>
+                    <p>年产能达800万只，产品出口北美、欧洲等多地市场。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>三门峡灵马科技有限公司，专注于汽车零部件领域，是戴卡轮毂的授权合作伙伴。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>产品服务</h3>
+                    <a href="#">铝合金轮毂</a>
+                    <a href="#">定制轮毂</a>
+                    <a href="#">轮毂维修</a>
+                    <a href="#">技术支持</a>
+                </div>
+                <div class="footer-section">
+                    <h3>联系方式</h3>
+                    <p>邮箱: geen@smxlmkj.cn</p>
+                    <p>合作: bob@smxlmkj.cn</p>
+                    <p>服务: hare@smxlmkj.cn</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 三门峡灵马科技有限公司 版权所有</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
